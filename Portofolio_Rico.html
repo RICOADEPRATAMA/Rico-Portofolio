@@ -1,0 +1,3519 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rico Ade Pratama — Back-End Developer & Tester</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <style>
+        /* TEMA GAMING (DARK): Biru, Ungu, Merah */
+        :root {
+            --bg: #0a0a14;
+            --surface: #121221;
+            --surface2: #1b1b30;
+
+            /* Warna Aksen Gaming */
+            --accent-blue: #00d2ff;
+            --accent-purple: #8a2be2;
+            --accent-red: #ff0055;
+
+            /* Gradient Utama */
+            --gold: #00d2ff;
+            --gold-dim: #8a2be2;
+            --gaming-gradient: linear-gradient(135deg, var(--accent-blue), var(--accent-purple), var(--accent-red));
+
+            --text: #e4e4f0;
+            --muted: #8b8b9e;
+            --border: rgba(138, 43, 226, .2);
+            --radius: 12px;
+            --ff-head: 'Cormorant Garamond', serif;
+            --ff-body: 'DM Sans', sans-serif;
+            --ff-mono: 'JetBrains Mono', monospace;
+            --nav-h: 68px;
+            --ease: cubic-bezier(.22, 1, .36, 1);
+        }
+
+        /* TEMA SURGA (LIGHT): Emas, Putih, dan Warna Lembut */
+        [data-theme="light"] {
+            --bg: #fdfbf7;
+            --surface: #ffffff;
+            --surface2: #f4ecce;
+            /* Sentuhan emas muda/vanila */
+
+            /* Warna Aksen Tema Surga */
+            --accent-blue: #d4af37;
+            /* Emas Klasik */
+            --accent-purple: #e5c158;
+            /* Emas Terang */
+            --accent-red: #ffb300;
+            /* Kuning Keemasan Hangat */
+
+            --gold: #d4af37;
+            --gold-dim: #e5c158;
+            --gaming-gradient: linear-gradient(135deg, #d4af37, #e5c158, #ffdf00);
+
+            --text: #4a3f24;
+            /* Cokelat keemasan gelap untuk keterbacaan */
+            --muted: #8c7e5a;
+            --border: rgba(212, 175, 55, 0.4);
+            /* Border emas transparan */
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: var(--ff-body);
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            transition: background .4s var(--ease), color .4s var(--ease);
+            cursor: none
+        }
+
+        ::selection {
+            background: var(--accent-purple);
+            color: #ffffff
+        }
+
+        a {
+            cursor: none
+        }
+
+        /* CURSOR */
+        #cursor-dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 8px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width .2s var(--ease), height .2s var(--ease);
+            box-shadow: 0 0 10px var(--accent-blue);
+        }
+
+        #cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 36px;
+            height: 36px;
+            border: 1.5px solid var(--accent-purple);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            opacity: .6;
+            transition: width .3s var(--ease), height .3s var(--ease);
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.4);
+        }
+
+        [data-theme="light"] #cursor-ring {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        body.cursor-hover #cursor-ring {
+            width: 56px;
+            height: 56px;
+            opacity: 1;
+            border-color: var(--accent-red);
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.6);
+        }
+
+        [data-theme="light"] body.cursor-hover #cursor-ring {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+        }
+
+        body.cursor-hover #cursor-dot {
+            width: 4px;
+            height: 4px;
+            background: var(--accent-red);
+            box-shadow: 0 0 10px var(--accent-red);
+        }
+
+        @media(pointer:coarse) {
+
+            #cursor-dot,
+            #cursor-ring {
+                display: none
+            }
+
+            body,
+            a {
+                cursor: auto
+            }
+        }
+
+        /* PRELOADER */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px
+        }
+
+        #preloader .pre-name {
+            font-family: var(--ff-head);
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 300;
+            letter-spacing: .12em;
+            background: var(--gaming-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            clip-path: inset(0 100% 0 0);
+            animation: revealText .9s .3s var(--ease) forwards
+        }
+
+        #preloader .pre-bar {
+            width: 180px;
+            height: 1px;
+            background: var(--border);
+            position: relative;
+            overflow: hidden
+        }
+
+        #preloader .pre-bar::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gaming-gradient);
+            transform: translateX(-100%);
+            animation: barSlide 1.2s .4s var(--ease) forwards
+        }
+
+        #preloader.done {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .6s .2s
+        }
+
+        @keyframes revealText {
+            to {
+                clip-path: inset(0 0 0 0)
+            }
+        }
+
+        @keyframes barSlide {
+            to {
+                transform: translateX(0)
+            }
+        }
+
+        /* NAVBAR */
+        #navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-h);
+            z-index: 1000;
+            transition: background .3s, box-shadow .3s
+        }
+
+        #navbar.scrolled {
+            background: rgba(10, 10, 20, .88);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 1px 0 var(--border)
+        }
+
+        [data-theme="light"] #navbar.scrolled {
+            background: rgba(253, 251, 247, .88);
+        }
+
+        .nav-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--ff-head);
+            font-size: 1.45rem;
+            font-weight: 500;
+            letter-spacing: .08em;
+            color: var(--accent-blue);
+            text-decoration: none
+        }
+
+        .nav-logo img {
+            height: 36px;
+            width: auto;
+        }
+
+        .nav-logo span {
+            font-weight: 300;
+            color: var(--text)
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none
+        }
+
+        .nav-links a {
+            font-size: .76rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-decoration: none;
+            position: relative;
+            transition: color .2s
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gaming-gradient);
+            transition: width .3s var(--ease)
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-purple)
+        }
+
+        .nav-links a:hover::after {
+            width: 100%
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 14px
+        }
+
+        #theme-toggle {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: border-color .2s, color .2s, box-shadow .2s
+        }
+
+        #theme-toggle:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
+        }
+
+        [data-theme="light"] #theme-toggle:hover {
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .nav-cta {
+            font-size: .76rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: var(--gaming-gradient);
+            border: none;
+            padding: 9px 20px;
+            border-radius: 100px;
+            cursor: pointer;
+            text-decoration: none;
+            font-family: var(--ff-body);
+            font-weight: 600;
+            transition: opacity .2s, transform .2s, box-shadow .2s
+        }
+
+        .nav-cta:hover {
+            opacity: .9;
+            transform: translateY(-1px);
+            color: #ffffff;
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+        }
+
+        [data-theme="light"] .nav-cta:hover {
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        #hamburger {
+            display: none;
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: border-color .2s
+        }
+
+        #hamburger:hover {
+            border-color: var(--accent-purple);
+            color: var(--accent-purple)
+        }
+
+        #mobile-menu {
+            display: none;
+            position: fixed;
+            top: var(--nav-h);
+            left: 0;
+            right: 0;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 24px 32px;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 999
+        }
+
+        #mobile-menu.open {
+            display: flex
+        }
+
+        #mobile-menu a {
+            font-size: .9rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color .2s
+        }
+
+        #mobile-menu a:hover {
+            color: var(--accent-blue)
+        }
+
+        @media(max-width:960px) {
+
+            .nav-links,
+            .nav-cta {
+                display: none
+            }
+
+            #hamburger {
+                display: flex
+            }
+        }
+
+        /* LAYOUT & UTILS */
+        .container-xl {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px
+        }
+
+        @media(max-width:576px) {
+            .container-xl {
+                padding: 0 20px
+            }
+        }
+
+        .sec-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: .72rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            font-family: var(--ff-mono);
+            margin-bottom: 16px
+        }
+
+        .sec-label::before {
+            content: '';
+            display: block;
+            width: 28px;
+            height: 1px;
+            background: var(--accent-blue)
+        }
+
+        .sec-title {
+            font-family: var(--ff-head);
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 300;
+            line-height: 1.15
+        }
+
+        .sec-title em {
+            font-style: italic;
+            background: var(--gaming-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-divider {
+            width: 60px;
+            height: 2px;
+            background: var(--gaming-gradient);
+            margin: 28px 0;
+            border-radius: 2px;
+        }
+
+        /* SCROLL REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity .8s var(--ease), transform .8s var(--ease)
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity .8s var(--ease), transform .8s var(--ease)
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity .8s var(--ease), transform .8s var(--ease)
+        }
+
+        .reveal.visible,
+        .reveal-left.visible,
+        .reveal-right.visible {
+            opacity: 1;
+            transform: none
+        }
+
+        .skeleton {
+            background: linear-gradient(90deg, var(--surface2) 25%, var(--surface) 50%, var(--surface2) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.4s infinite;
+            border-radius: 6px
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0
+            }
+
+            100% {
+                background-position: -200% 0
+            }
+        }
+
+        .api-error {
+            color: var(--muted);
+            font-size: .83rem;
+            font-style: italic
+        }
+
+        .api-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--ff-mono);
+            font-size: .65rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 4px 12px;
+            margin-top: 12px
+        }
+
+        .api-badge i {
+            color: var(--accent-purple)
+        }
+
+        /* ══ HERO ══════════════════════════════════════════════ */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--nav-h);
+            overflow: hidden;
+            position: relative
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none
+        }
+
+        .hero-bg .grid-lines {
+            position: absolute;
+            inset: 0;
+            opacity: .2;
+            background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(60px);
+            }
+        }
+
+        .glow-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: .15;
+            animation: blobFloat 8s ease-in-out infinite alternate
+        }
+
+        .glow-blob.b1 {
+            width: 500px;
+            height: 500px;
+            background: var(--accent-purple);
+            top: -50px;
+            right: -100px
+        }
+
+        .glow-blob.b2 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-blue);
+            bottom: 100px;
+            left: -100px;
+            animation-delay: -3s
+        }
+
+        .glow-blob.b3 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent-red);
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -5s;
+            opacity: 0.1;
+        }
+
+        @keyframes blobFloat {
+            from {
+                transform: translate(0, 0) scale(1)
+            }
+
+            to {
+                transform: translate(40px, 30px) scale(1.1)
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            width: 100%
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--ff-mono);
+            font-size: .76rem;
+            letter-spacing: .15em;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            margin-bottom: 28px
+        }
+
+        .hero-eyebrow .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-red);
+            border-radius: 50%;
+            animation: pulse 1.5s ease-in-out infinite;
+            box-shadow: 0 0 10px var(--accent-red);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: .5;
+                transform: scale(1.2);
+            }
+        }
+
+        .hero-name {
+            font-family: var(--ff-head);
+            font-size: clamp(3rem, 9vw, 7.5rem);
+            font-weight: 300;
+            line-height: 1;
+            letter-spacing: -.02em
+        }
+
+        .hero-name .line {
+            display: flex;
+            align-items: center;
+            animation: slideUp .9s var(--ease) both;
+            margin-bottom: 5px;
+        }
+
+        .name-initial-img {
+            height: clamp(3rem, 9vw, 7.5rem);
+            width: auto;
+            margin-right: 5px;
+            object-fit: contain;
+            display: inline-block;
+            vertical-align: middle;
+            transform: translateY(5px);
+        }
+
+        .hero-name .line:nth-child(2) {
+            animation-delay: .12s;
+            font-style: italic;
+        }
+
+        .hero-name .line:nth-child(3) {
+            animation-delay: .24s
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0
+            }
+
+            to {
+                transform: none;
+                opacity: 1
+            }
+        }
+
+        .hero-role {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: var(--muted);
+            font-weight: 300;
+            margin-top: 20px;
+            letter-spacing: .04em;
+            animation: fadeIn .8s .5s var(--ease) both
+        }
+
+        .hero-desc {
+            max-width: 540px;
+            color: var(--text);
+            line-height: 1.75;
+            margin-top: 20px;
+            font-size: .95rem;
+            animation: fadeIn .8s .65s var(--ease) both;
+            opacity: 0.9;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            animation: fadeIn .8s .8s var(--ease) both
+        }
+
+        .btn-primary-gold {
+            background: var(--gaming-gradient);
+            color: #ffffff;
+            border: none;
+            padding: 14px 34px;
+            border-radius: 100px;
+            font-family: var(--ff-body);
+            font-size: .85rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform .2s, box-shadow .2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .btn-primary-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.5);
+            color: #ffffff
+        }
+
+        [data-theme="light"] .btn-primary-gold:hover {
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-outline-gold {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--accent-blue);
+            padding: 14px 34px;
+            border-radius: 100px;
+            font-family: var(--ff-body);
+            font-size: .85rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all .3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-outline-gold:hover {
+            border-color: var(--accent-purple);
+            color: #ffffff;
+            transform: translateY(-3px);
+            background: rgba(138, 43, 226, 0.1);
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
+        }
+
+        [data-theme="light"] .btn-outline-gold:hover {
+            background: var(--accent-blue);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 64px;
+            flex-wrap: wrap;
+            animation: fadeIn .8s 1s var(--ease) both
+        }
+
+        .hero-stat .num {
+            font-family: var(--ff-head);
+            font-size: 2.8rem;
+            font-weight: 300;
+            background: var(--gaming-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1
+        }
+
+        .hero-stat .lbl {
+            font-size: .75rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 4px
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-size: .7rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            animation: fadeIn 1s 1.2s both
+        }
+
+        .hero-scroll .arrow {
+            animation: bounce 2s ease-in-out infinite
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(6px)
+            }
+        }
+
+        /* ── API WIDGETS (CLOCK & WEATHER) ─────────────────────── */
+        #clock-widget,
+        #weather-widget {
+            position: absolute;
+            right: 32px;
+            background: rgba(18, 18, 33, .8);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 18px 22px;
+            min-width: 190px;
+            z-index: 2;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        [data-theme="light"] #clock-widget,
+        [data-theme="light"] #weather-widget {
+            background: rgba(255, 255, 255, .8)
+        }
+
+        #clock-widget {
+            top: calc(var(--nav-h) + 20px);
+            border-left: 3px solid var(--accent-purple);
+            animation: fadeIn .8s 1.2s var(--ease) both;
+        }
+
+        #weather-widget {
+            top: calc(var(--nav-h) + 130px);
+            border-left: 3px solid var(--accent-blue);
+            animation: fadeIn .8s 1.4s var(--ease) both;
+        }
+
+        .ww-label {
+            font-family: var(--ff-mono);
+            font-size: .65rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--accent-purple);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .ww-label .live-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-red);
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 5px var(--accent-red);
+        }
+
+        .ww-temp {
+            font-family: var(--ff-head);
+            font-size: 2.4rem;
+            font-weight: 300;
+            color: var(--text);
+            line-height: 1;
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+        }
+
+        [data-theme="light"] .ww-temp {
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .ww-meta {
+            font-size: .76rem;
+            color: var(--muted);
+            margin-top: 6px;
+            line-height: 1.65
+        }
+
+        .ww-icon {
+            font-size: 1.6rem;
+            margin-bottom: 4px;
+            background: var(--gaming-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @media(max-width:768px) {
+
+            #clock-widget,
+            #weather-widget {
+                display: none
+            }
+        }
+
+        /* ══ ABOUT ══════════════════════════════════════════════ */
+        #about {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        #about::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 20%;
+            width: 200px;
+            height: 400px;
+            background: var(--accent-red);
+            filter: blur(150px);
+            opacity: 0.1;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start
+        }
+
+        @media(max-width:900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 48px
+            }
+        }
+
+        .about-photo-wrap {
+            position: relative;
+            aspect-ratio: 3/4;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .about-photo-wrap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 10, 20, 0.8), transparent);
+            z-index: 2;
+        }
+
+        [data-theme="light"] .about-photo-wrap::after {
+            background: linear-gradient(to top, rgba(255, 255, 255, 0.6), transparent);
+        }
+
+        .profile-slider {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide-item {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            object-fit: cover;
+        }
+
+        .slide-item.active {
+            opacity: 1;
+        }
+
+        .about-frame-deco {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 100px;
+            height: 100px;
+            border-top: 3px solid var(--accent-blue);
+            border-right: 3px solid var(--accent-purple);
+            border-radius: 0 8px 0 0;
+            z-index: 0;
+        }
+
+        .about-frame-deco2 {
+            position: absolute;
+            bottom: -10px;
+            left: -10px;
+            width: 100px;
+            height: 100px;
+            border-bottom: 3px solid var(--accent-red);
+            border-left: 3px solid var(--accent-purple);
+            border-radius: 0 0 0 8px;
+            z-index: 0;
+        }
+
+        .about-text-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .about-body {
+            color: var(--text);
+            opacity: 0.85;
+            line-height: 1.8;
+            font-size: .97rem
+        }
+
+        .about-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .chip {
+            font-family: var(--ff-mono);
+            font-size: .74rem;
+            letter-spacing: .08em;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 6px 16px;
+            color: var(--text);
+            background: rgba(27, 27, 48, 0.6);
+            transition: all .3s ease;
+            box-shadow: inset 0 0 0 transparent;
+        }
+
+        [data-theme="light"] .chip {
+            background: var(--surface2);
+        }
+
+        .chip:hover {
+            border-color: var(--accent-blue);
+            color: #fff;
+            box-shadow: inset 0 0 10px rgba(0, 210, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        [data-theme="light"] .chip:hover {
+            color: var(--text);
+            box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: .87rem;
+            color: var(--text);
+            opacity: 0.9;
+        }
+
+        .contact-item i {
+            color: var(--accent-red);
+            width: 18px;
+            text-shadow: 0 0 5px rgba(255, 0, 85, 0.5);
+        }
+
+        [data-theme="light"] .contact-item i {
+            text-shadow: none;
+        }
+
+        /* ══ SKILLS ══════════════════════════════════════════════ */
+        #skills {
+            padding: 100px 0;
+            background: var(--surface);
+            position: relative;
+        }
+
+        #skills::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-top: 60px
+        }
+
+        .skill-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 32px 28px;
+            transition: all .3s var(--ease);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(138, 43, 226, .1), transparent);
+            opacity: 0;
+            transition: opacity .3s;
+            z-index: -1;
+        }
+
+        .skill-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 210, 255, 0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .skill-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 210, 255, 0.2);
+        }
+
+        [data-theme="light"] .skill-card:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1), 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .skill-card:hover::before,
+        .skill-card:hover::after {
+            opacity: 1
+        }
+
+        .skill-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+            background: var(--gaming-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .skill-name {
+            font-family: var(--ff-head);
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+            letter-spacing: 0.05em;
+        }
+
+        .skill-desc {
+            font-size: .82rem;
+            color: var(--muted);
+            line-height: 1.6
+        }
+
+        .skill-bar-wrap {
+            margin-top: 16px;
+            background: var(--surface2);
+            border-radius: 4px;
+            height: 4px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        [data-theme="light"] .skill-bar-wrap {
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .skill-bar {
+            height: 100%;
+            background: var(--gaming-gradient);
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.2s var(--ease);
+            position: relative;
+        }
+
+        .skill-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 10px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.5);
+            filter: blur(2px);
+        }
+
+        /* ══ EDUCATION ════════════════════════════════════════════ */
+        #education {
+            padding: 120px 0;
+            background: radial-gradient(circle at 80% 50%, rgba(255, 0, 85, 0.05) 0%, transparent 40%);
+        }
+
+        [data-theme="light"] #education {
+            background: var(--surface);
+        }
+
+        .timeline {
+            position: relative;
+            margin-top: 60px;
+            padding-left: 32px
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-purple), var(--accent-red), transparent);
+            border-radius: 2px;
+        }
+
+        .tl-item {
+            position: relative;
+            margin-bottom: 56px;
+            background: var(--surface);
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid var(--surface2);
+            transition: all 0.3s ease;
+        }
+
+        .tl-item:hover {
+            border-color: var(--border);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transform: translateX(5px);
+        }
+
+        [data-theme="light"] .tl-item:hover {
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .tl-item::before {
+            content: '';
+            position: absolute;
+            left: -40px;
+            top: 24px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 3px solid var(--accent-purple);
+            background: var(--bg);
+            transition: all .3s ease;
+            box-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
+        }
+
+        [data-theme="light"] .tl-item::before {
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+        .tl-item:hover::before {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 15px var(--accent-blue);
+        }
+
+        .tl-date {
+            font-family: var(--ff-mono);
+            font-size: .72rem;
+            letter-spacing: .1em;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            margin-bottom: 8px
+        }
+
+        .tl-role {
+            font-family: var(--ff-head);
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-bottom: 4px
+        }
+
+        .tl-org {
+            font-size: .88rem;
+            color: var(--accent-red);
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+
+        .tl-desc {
+            color: var(--text);
+            opacity: 0.8;
+            line-height: 1.75;
+            font-size: .9rem;
+            max-width: 640px
+        }
+
+        /* ══ PORTFOLIO / PROYEK ══════════════════════════════════ */
+        #portfolio {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        #portfolio::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 20%;
+            width: 300px;
+            height: 300px;
+            background: var(--accent-blue);
+            filter: blur(200px);
+            opacity: 0.1;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .portfolio-filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 40px 0 48px
+        }
+
+        .pf-btn {
+            background: rgba(27, 27, 48, 0.4);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 8px 22px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: var(--ff-mono);
+            font-size: .74rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            transition: all .3s ease;
+        }
+
+        [data-theme="light"] .pf-btn {
+            background: var(--surface2);
+        }
+
+        .pf-btn:hover {
+            border-color: var(--accent-purple);
+            color: var(--text);
+        }
+
+        .pf-btn.active {
+            border-color: var(--accent-blue);
+            color: var(--text);
+            background: rgba(0, 210, 255, 0.15);
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+        }
+
+        [data-theme="light"] .pf-btn.active {
+            background: rgba(212, 175, 55, 0.15);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Styling for Professional Timeline inserted in Portfolio */
+        .portfolio-timeline {
+            margin-bottom: 80px;
+            padding-bottom: 60px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px
+        }
+
+        @media(max-width:992px) {
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:640px) {
+            .portfolio-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .proj-card {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all .4s var(--ease);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .proj-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            pointer-events: none;
+            transition: border-color 0.4s;
+        }
+
+        .proj-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            z-index: 10;
+        }
+
+        [data-theme="light"] .proj-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .proj-card:hover::after {
+            border-color: var(--accent-purple);
+            box-shadow: inset 0 0 20px rgba(138, 43, 226, 0.3);
+        }
+
+        [data-theme="light"] .proj-card:hover::after {
+            box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .proj-card.featured {
+            grid-column: span 2
+        }
+
+        @media(max-width:992px) {
+            .proj-card.featured {
+                grid-column: span 1
+            }
+        }
+
+        .proj-img-wrap {
+            position: relative;
+            overflow: hidden;
+            background: var(--surface2);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .proj-card.featured .proj-img-wrap {
+            aspect-ratio: 16/9
+        }
+
+        .proj-card:not(.featured) .proj-img-wrap {
+            aspect-ratio: 4/3
+        }
+
+        .proj-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s var(--ease), filter .4s;
+            display: block;
+            filter: grayscale(20%) contrast(1.1);
+        }
+
+        .proj-card:hover .proj-img-wrap img {
+            transform: scale(1.08);
+            filter: grayscale(0%) contrast(1.2);
+        }
+
+        .proj-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 10, 20, .95) 0%, rgba(138, 43, 226, .2) 50%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 28px 26px;
+            opacity: 0;
+            transition: opacity .4s var(--ease);
+        }
+
+        .proj-card:hover .proj-overlay {
+            opacity: 1
+        }
+
+        .proj-overlay-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px
+        }
+
+        .proj-overlay-tag {
+            font-family: var(--ff-mono);
+            font-size: .65rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            border: 1px solid rgba(0, 210, 255, .4);
+            background: rgba(0, 0, 0, 0.5);
+            color: var(--accent-blue);
+            padding: 3px 10px;
+            border-radius: 4px;
+        }
+
+        .proj-overlay-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #fff;
+            font-size: .8rem;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            font-family: var(--ff-mono);
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+
+        .proj-body {
+            padding: 22px 24px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .proj-platform {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--ff-mono);
+            font-size: .66rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--accent-red);
+            margin-bottom: 8px;
+        }
+
+        .proj-name {
+            font-family: var(--ff-head);
+            font-size: 1.55rem;
+            font-weight: 500;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .proj-desc {
+            font-size: .82rem;
+            color: var(--muted);
+            line-height: 1.65;
+            flex-grow: 1;
+        }
+
+        .proj-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .proj-tools {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap
+        }
+
+        .proj-tool {
+            font-family: var(--ff-mono);
+            font-size: .68rem;
+            background: rgba(27, 27, 48, 0.5);
+            border: 1px solid var(--surface2);
+            color: var(--muted);
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        [data-theme="light"] .proj-tool {
+            background: var(--surface2);
+        }
+
+        .proj-arrow {
+            width: 34px;
+            height: 34px;
+            border-radius: 4px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: .85rem;
+            flex-shrink: 0;
+            transition: all .3s ease;
+        }
+
+        .proj-card:hover .proj-arrow {
+            background: var(--accent-purple);
+            border-color: var(--accent-purple);
+            color: #fff;
+            transform: rotate(45deg);
+            box-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
+        }
+
+        .proj-arrow.github-link:hover {
+            background: #24292e;
+            border-color: #24292e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        /* lightbox modal */
+        #proj-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 8000;
+            background: rgba(10, 10, 20, .95);
+            backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        [data-theme="light"] #proj-modal {
+            background: rgba(253, 251, 247, .95);
+        }
+
+        #proj-modal.open {
+            display: flex
+        }
+
+        .modal-box {
+            background: var(--surface);
+            border: 1px solid var(--accent-purple);
+            border-radius: 8px;
+            width: 100%;
+            max-width: 860px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalIn .4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.3), 0 20px 50px rgba(0, 0, 0, 0.8);
+        }
+
+        [data-theme="light"] .modal-box {
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2), 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(.8) translateY(40px)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0)
+            }
+        }
+
+        .modal-img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            background: var(--surface2);
+            display: block;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .modal-body {
+            padding: 32px 36px 40px
+        }
+
+        .modal-platform {
+            font-family: var(--ff-mono);
+            font-size: .7rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .modal-title {
+            font-family: var(--ff-head);
+            font-size: 2.2rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+            background: var(--gaming-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .modal-desc {
+            color: var(--text);
+            opacity: 0.9;
+            line-height: 1.8;
+            font-size: .95rem;
+            margin-bottom: 24px
+        }
+
+        .modal-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px
+        }
+
+        .modal-tool {
+            font-family: var(--ff-mono);
+            font-size: .74rem;
+            border: 1px solid var(--border);
+            background: rgba(27, 27, 48, 0.5);
+            color: var(--text);
+            padding: 5px 14px;
+            border-radius: 4px;
+        }
+
+        [data-theme="light"] .modal-tool {
+            background: var(--surface2);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            background: var(--surface);
+            border: 2px solid var(--accent-red);
+            color: var(--accent-red);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .2s;
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(255, 0, 85, 0.4);
+        }
+
+        .modal-close:hover {
+            background: var(--accent-red);
+            color: #fff;
+            transform: rotate(90deg);
+        }
+
+        .modal-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 860px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* ══ GITHUB API ═══════════════════════════════════════════ */
+        #github-section {
+            padding: 100px 0;
+            background: var(--surface);
+            position: relative;
+        }
+
+        #github-section::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+        }
+
+        .github-top {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 32px;
+            align-items: center;
+            margin-bottom: 48px;
+            background: rgba(27, 27, 48, 0.3);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        [data-theme="light"] .github-top {
+            background: var(--surface2);
+        }
+
+        @media(max-width:600px) {
+            .github-top {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .github-avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 8px;
+            border: 2px solid var(--accent-blue);
+            padding: 4px;
+            object-fit: cover;
+            background: var(--surface2);
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
+        }
+
+        [data-theme="light"] .github-avatar {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .github-name {
+            font-family: var(--ff-head);
+            font-size: 2.2rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .github-bio {
+            color: var(--muted);
+            font-size: .95rem;
+            margin-top: 6px
+        }
+
+        .github-link {
+            color: var(--accent-blue);
+            font-size: .85rem;
+            font-family: var(--ff-mono);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 6px 12px;
+            background: rgba(0, 210, 255, 0.1);
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        [data-theme="light"] .github-link {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .github-link:hover {
+            background: rgba(0, 210, 255, 0.2);
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+        }
+
+        .github-stats {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border);
+        }
+
+        @media(max-width:600px) {
+            .github-stats {
+                justify-content: center;
+            }
+        }
+
+        .gh-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .gh-stat .gh-num {
+            font-family: var(--ff-mono);
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: var(--accent-purple);
+            line-height: 1;
+            text-shadow: 0 0 10px rgba(138, 43, 226, 0.3);
+        }
+
+        .gh-stat .gh-lbl {
+            font-size: .7rem;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: var(--muted);
+            margin-top: 6px
+        }
+
+        .repo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px
+        }
+
+        .repo-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent-blue);
+            border-radius: 6px;
+            padding: 24px 22px;
+            transition: all .3s var(--ease);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-decoration: none !important;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .repo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(225deg, rgba(255, 255, 255, 0.05) 50%, transparent 50%);
+        }
+
+        .repo-card:hover {
+            border-left-color: var(--accent-red);
+            transform: translateY(-4px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            background: var(--surface2);
+        }
+
+        [data-theme="light"] .repo-card:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .repo-name {
+            font-family: var(--ff-mono);
+            font-size: .95rem;
+            color: var(--text);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+
+        .repo-desc {
+            font-size: .85rem;
+            color: var(--muted);
+            line-height: 1.6;
+            flex: 1
+        }
+
+        .repo-footer {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 12px;
+        }
+
+        .repo-lang {
+            font-size: .75rem;
+            font-family: var(--ff-mono);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0.9;
+        }
+
+        .lang-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            box-shadow: 0 0 5px currentColor;
+        }
+
+        .repo-stars {
+            font-size: .75rem;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--ff-mono);
+        }
+
+        .repo-stars i {
+            color: var(--accent-purple);
+        }
+
+        /* ══ QUOTE API ════════════════════════════════════════════ */
+        #quote-section {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--bg), var(--surface));
+            position: relative;
+            overflow: hidden
+        }
+
+        #quote-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background: rgba(138, 43, 226, 0.1);
+            transform: translate(-50%, -50%) rotate(-10deg);
+            pointer-events: none;
+        }
+
+        .quote-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            background: rgba(18, 18, 33, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 50px 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        [data-theme="light"] .quote-inner {
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .quote-inner::after {
+            content: '\201C';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-family: var(--ff-head);
+            font-size: 6rem;
+            color: rgba(0, 210, 255, 0.1);
+            line-height: 1;
+        }
+
+        #quote-text {
+            font-family: var(--ff-head);
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 400;
+            font-style: italic;
+            line-height: 1.6;
+            color: var(--text);
+            transition: opacity .4s;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        [data-theme="light"] #quote-text {
+            text-shadow: none;
+        }
+
+        #quote-author {
+            font-family: var(--ff-mono);
+            font-size: .85rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--accent-red);
+            margin-top: 30px;
+            display: inline-block;
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--accent-purple);
+        }
+
+        #quote-refresh {
+            margin-top: 40px;
+            background: rgba(10, 10, 20, 0.8);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 12px 28px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: var(--ff-mono);
+            font-size: .82rem;
+            letter-spacing: 0.05em;
+            transition: all .3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+        }
+
+        [data-theme="light"] #quote-refresh {
+            background: var(--surface2);
+        }
+
+        #quote-refresh:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+            background: rgba(0, 210, 255, 0.05);
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+        }
+
+        #quote-refresh.spinning i {
+            animation: spin .6s linear infinite
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        /* ══ MARQUEE ══════════════════════════════════════════════ */
+        #marquee-section {
+            padding: 40px 0;
+            background: var(--bg);
+            border-top: 1px solid rgba(0, 210, 255, 0.2);
+            border-bottom: 1px solid rgba(255, 0, 85, 0.2);
+            overflow: hidden;
+            position: relative;
+        }
+
+        #marquee-section::before,
+        #marquee-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 100px;
+            height: 100%;
+            z-index: 2;
+        }
+
+        #marquee-section::before {
+            left: 0;
+            background: linear-gradient(to right, var(--bg), transparent);
+        }
+
+        #marquee-section::after {
+            right: 0;
+            background: linear-gradient(to left, var(--bg), transparent);
+        }
+
+        .marquee-track {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee 35s linear infinite
+        }
+
+        .marquee-track:hover {
+            animation-play-state: paused
+        }
+
+        @keyframes marquee {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        .marquee-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 30px;
+            padding: 0 40px;
+            font-family: var(--ff-mono);
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--text);
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            white-space: nowrap;
+            transition: opacity 0.3s, color 0.3s;
+        }
+
+        .marquee-item:hover {
+            opacity: 1;
+            color: var(--accent-blue);
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+        }
+
+        [data-theme="light"] .marquee-item:hover {
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+        .marquee-item .sep {
+            color: var(--accent-purple);
+            font-size: 1.2rem;
+            text-shadow: 0 0 8px rgba(138, 43, 226, 0.8);
+        }
+
+        /* ══ CONTACT ══════════════════════════════════════════════ */
+        #contact {
+            padding: 120px 0;
+            background: radial-gradient(circle at 20% 80%, rgba(0, 210, 255, 0.05) 0%, transparent 40%);
+        }
+
+        [data-theme="light"] #contact {
+            background: var(--bg);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: stretch;
+        }
+
+        @media(max-width:900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 56px
+            }
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px
+        }
+
+        .ci-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            background: rgba(27, 27, 48, 0.6);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--accent-blue);
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="light"] .ci-icon {
+            background: var(--surface2);
+        }
+
+        .contact-info-item:hover .ci-icon {
+            background: rgba(0, 210, 255, 0.1);
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        [data-theme="light"] .contact-info-item:hover .ci-icon {
+            background: rgba(212, 175, 55, 0.1);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .ci-label {
+            font-family: var(--ff-mono);
+            font-size: .7rem;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: var(--muted);
+            margin-bottom: 6px
+        }
+
+        .ci-value {
+            font-size: 1rem;
+            color: var(--text);
+            word-break: break-all;
+            font-weight: 500;
+        }
+
+        .ci-value a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .ci-value a:hover {
+            color: var(--accent-blue);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .btn-wa {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: rgba(37, 211, 102, 0.1);
+            color: #25D366;
+            border: 1px solid #25D366;
+            padding: 16px 30px;
+            border-radius: 4px;
+            font-family: var(--ff-mono);
+            font-size: .9rem;
+            font-weight: 600;
+            letter-spacing: .05em;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all .3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-wa:hover {
+            background: #25D366;
+            color: #121221;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+            transform: translateY(-3px);
+        }
+
+        [data-theme="light"] .btn-wa:hover {
+            color: #ffffff;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            height: 100%;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .form-group label {
+            font-family: var(--ff-mono);
+            font-size: .75rem;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: var(--accent-purple);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: var(--bg);
+            border: 1px solid var(--surface2);
+            border-radius: 4px;
+            padding: 16px 20px;
+            color: var(--text);
+            font-family: var(--ff-body);
+            font-size: .95rem;
+            transition: all .3s ease;
+            width: 100%;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            background: rgba(0, 210, 255, 0.02);
+            box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        [data-theme="light"] .form-group input::placeholder,
+        [data-theme="light"] .form-group textarea::placeholder {
+            color: rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 150px
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px
+        }
+
+        @media(max-width:576px) {
+            .form-row {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .contact-form button[type="submit"] {
+            margin-top: 10px;
+            padding: 16px 30px;
+            font-size: .9rem;
+            border-radius: 4px;
+            align-self: flex-start;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        #form-success {
+            display: none;
+            background: rgba(37, 211, 102, 0.1);
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            border-radius: 4px;
+            padding: 16px 20px;
+            color: #25D366;
+            font-size: .9rem;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--surface2);
+            padding: 60px 0 40px;
+            background: var(--surface);
+        }
+
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--ff-head);
+            font-size: 1.4rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .footer-copy {
+            font-family: var(--ff-mono);
+            font-size: .75rem;
+            color: var(--muted);
+            letter-spacing: 0.05em;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 16px
+        }
+
+        .footer-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all .3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+            border-color: var(--accent-blue);
+            background: var(--accent-blue);
+            box-shadow: 0 5px 15px rgba(0, 210, 255, 0.4);
+            transform: translateY(-3px);
+        }
+
+        [data-theme="light"] .footer-links a:hover {
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--accent-blue);
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: all .3s ease;
+            z-index: 500;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto
+        }
+
+        .back-to-top:hover {
+            background: var(--gaming-gradient);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 5px 20px rgba(138, 43, 226, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+
+    <div id="preloader">
+        <div class="pre-name">RICO</div>
+        <div class="pre-bar"></div>
+    </div>
+
+    <nav id="navbar">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-logo">
+                <img src="assets/LogoR.png" alt="Logo R" class="logo-r logo-theme" data-dark="assets/LogoR.png"
+                    data-light="assets/LogoRW.png">
+                <span>ico</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#skills">Keahlian</a></li>
+                <li><a href="#education">Pendidikan</a></li>
+                <li><a href="#portfolio">Proyek</a></li>
+                <li><a href="#github-section">GitHub</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            <div class="nav-right">
+                <button id="theme-toggle" aria-label="Toggle tema"><i class="bi bi-moon-stars-fill"
+                        id="theme-icon"></i></button>
+                <a href="#contact" class="nav-cta">Hubungi Saya</a>
+                <button id="hamburger" aria-label="Menu"><i class="bi bi-list"></i></button>
+            </div>
+        </div>
+    </nav>
+    <div id="mobile-menu">
+        <a href="#about" onclick="closeMobileMenu()">Tentang</a>
+        <a href="#skills" onclick="closeMobileMenu()">Keahlian</a>
+        <a href="#education" onclick="closeMobileMenu()">Pendidikan</a>
+        <a href="#portfolio" onclick="closeMobileMenu()">Proyek</a>
+        <a href="#github-section" onclick="closeMobileMenu()">GitHub</a>
+        <a href="#contact" onclick="closeMobileMenu()">Kontak</a>
+    </div>
+
+    <section id="hero">
+        <div class="hero-bg">
+            <div class="grid-lines"></div>
+            <div class="glow-blob b1"></div>
+            <div class="glow-blob b2"></div>
+            <div class="glow-blob b3"></div>
+        </div>
+
+        <div id="clock-widget" aria-label="Waktu Lokal">
+            <div class="ww-label"><span class="live-dot"
+                    style="background:var(--accent-blue);box-shadow:0 0 5px var(--accent-blue)"></span>Waktu Saat Ini
+            </div>
+            <div id="cw-body">
+                <div class="skeleton" style="width:120px;height:38px;margin-bottom:8px;"></div>
+            </div>
+        </div>
+
+        <div id="weather-widget" aria-label="Cuaca Purwokerto">
+            <div class="ww-label"><span class="live-dot"></span>Cuaca Purwokerto</div>
+            <div id="ww-body">
+                <div class="skeleton" style="width:80px;height:38px;margin-bottom:8px;"></div>
+                <div class="skeleton" style="width:130px;height:14px;margin-bottom:6px;"></div>
+                <div class="skeleton" style="width:100px;height:14px;margin-bottom:6px;"></div>
+            </div>
+        </div>
+
+        <div class="container-xl">
+            <div class="hero-content">
+                <div class="hero-eyebrow"><span class="dot"></span>Back-End Developer & Tester</div>
+                <h1 class="hero-name" style="flex-direction: column; align-items: flex-start;">
+                    <span class="line"><img src="assets/LogoR.png" alt="R" class="name-initial-img logo-r logo-theme"
+                            data-dark="assets/LogoR.png" data-light="assets/LogoRW.png">ico</span>
+                    <span class="line"><img src="assets/LogoA.png" alt="A" class="name-initial-img logo-a logo-theme"
+                            data-dark="assets/LogoA.png" data-light="assets/LogoAW.png">de</span>
+                    <span class="line"><img src="assets/LogoP.png" alt="P" class="name-initial-img logo-p logo-theme"
+                            data-dark="assets/LogoP.png" data-light="assets/LogoPW.png">ratama</span>
+                </h1>
+                <p class="hero-role">Mahasiswa S1 Teknik Informatika — Telkom University Purwokerto</p>
+                <p class="hero-desc">Saya memiliki minat yang kuat dalam pengembangan Back-End, pengujian perangkat
+                    lunak (Software Testing), dan perancangan UI/UX.</p>
+                <div class="hero-actions">
+                    <a href="#portfolio" class="btn-primary-gold"><i class="bi bi-lightning-fill"></i> Lihat Proyek</a>
+                    <a href="#contact" class="btn-outline-gold"><i class="bi bi-envelope"></i> Hubungi Saya</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="num">6</div>
+                        <div class="lbl">Semester Aktif</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="num">3+</div>
+                        <div class="lbl">Proyek Utama</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="num">5+</div>
+                        <div class="lbl">Teknologi</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll" aria-hidden="true">
+            <span>Scroll</span><i class="bi bi-chevron-down arrow"></i>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container-xl">
+            <div class="about-grid">
+                <div class="reveal-left">
+                    <div class="about-photo-wrap">
+                        <div class="profile-slider" id="profileSlider">
+                            <img src="assets/Profil1.jpg" alt="Foto Profil Rico 1" class="slide-item active">
+                            <img src="assets/Profil2.jpg" alt="Foto Profil Rico 2" class="slide-item">
+                        </div>
+                        <div class="about-frame-deco"></div>
+                        <div class="about-frame-deco2"></div>
+                    </div>
+                </div>
+                <div class="about-text-wrap reveal-right">
+                    <div>
+                        <div class="sec-label">TENTANG SAYA</div>
+                        <h2 class="sec-title">Rico Ade Pratama<br><em>Back-End & Tester</em></h2>
+                    </div>
+                    <div class="gold-divider"></div>
+                    <p class="about-body">Saya Rico Ade Pratama adalah mahasiswa aktif Semester 6 di Telkom University
+                        Purwokerto program studi S1 Teknik Informatika. Saya memiliki minat dan dedikasi yang mendalam
+                        pada Artificial Intelligence (AI). Serta, pengembangan website, dengan fokus utama pada Back-End
+                        Development & Software Testing.</p>
+                    <div class="about-chips">
+                        <span class="chip">Back-End Dev</span>
+                        <span class="chip">UI/UX Design</span>
+                        <span class="chip">Laravel</span>
+                        <span class="chip">Python</span>
+                        <span class="chip">Software Testing</span>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:16px;margin-top:20px;">
+                        <div class="contact-item"><i class="bi bi-telephone-fill"></i><a
+                                href="https://wa.me/6282135662201" target="_blank" rel="noopener"
+                                style="color: inherit; text-decoration: none;">082135662201</a></div>
+                        <div class="contact-item"><i class="bi bi-envelope-fill"></i><a
+                                href="mailto:2311102138@ittelkom-pwt.ac.id"
+                                style="color: inherit; text-decoration: none;">2311102138@ittelkom-pwt.ac.id</a></div>
+                        <div class="contact-item"><i class="bi bi-geo-alt-fill"></i><a
+                                href="https://maps.app.goo.gl/FXdJxGqGHfj6MGqe8?g_st=ac" target="_blank" rel="noopener"
+                                style="color: inherit; text-decoration: none;">Purwokerto, Jawa Tengah</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container-xl">
+            <div class="reveal" style="text-align:center;">
+                <div class="sec-label" style="justify-content:center;">Keahlian</div>
+                <h2 class="sec-title">Teknologi yang <em>Saya Kuasai</em></h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card reveal" style="transition-delay:.05s">
+                    <div class="skill-icon"><i class="bi bi-filetype-php"></i></div>
+                    <div class="skill-name">Laravel</div>
+                    <div class="skill-desc">Pengembangan API backend (Sanctum), migrasi database, dan arsitektur RAD.
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar" data-width="85%"></div>
+                    </div>
+                </div>
+                <div class="skill-card reveal" style="transition-delay:.1s">
+                    <div class="skill-icon"><i class="bi bi-filetype-py"></i></div>
+                    <div class="skill-name">Python</div>
+                    <div class="skill-desc">Scraping data, pemrosesan TF-IDF/Word2Vec, dan algoritma Machine Learning
+                        (SVM).</div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar" data-width="80%"></div>
+                    </div>
+                </div>
+                <div class="skill-card reveal" style="transition-delay:.15s">
+                    <div class="skill-icon"><i class="bi bi-database-fill"></i></div>
+                    <div class="skill-name">MySQL</div>
+                    <div class="skill-desc">Manajemen basis data relasional, desain ERD, dan query tingkat lanjut.</div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar" data-width="75%"></div>
+                    </div>
+                </div>
+                <div class="skill-card reveal" style="transition-delay:.2s">
+                    <div class="skill-icon"><i class="bi bi-filetype-html"></i></div>
+                    <div class="skill-name">HTML & CSS</div>
+                    <div class="skill-desc">Perancangan struktur halaman web modern yang responsif dan interaktif.
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar" data-width="85%"></div>
+                    </div>
+                </div>
+                <div class="skill-card reveal" style="transition-delay:.25s">
+                    <div class="skill-icon"><i class="bi bi-vector-pen"></i></div>
+                    <div class="skill-name">Figma</div>
+                    <div class="skill-desc">Desain antarmuka, prototyping, dan rancangan UI/UX aplikasi interaktif.
+                    </div>
+                    <div class="skill-bar-wrap">
+                        <div class="skill-bar" data-width="65%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container-xl">
+            <div class="reveal">
+                <div class="sec-label">Akademik</div>
+                <h2 class="sec-title">Latar Belakang <em>Pendidikan</em></h2>
+            </div>
+            <div class="timeline">
+                <div class="tl-item reveal">
+                    <div class="tl-date">Lulusan 2023</div>
+                    <div class="tl-role">SMA Negeri 1 Jatilawang</div>
+                    <div class="tl-org">MIPA</div>
+                    <div class="tl-desc">Jurusan MIPA (Matematika dan Ilmu Pengetahuan Alam). Bepengalaman Sebagai
+                        anggota Paskibra di Organisasi Lingkungan Sekolah</div>
+                </div>
+                <div class="tl-item reveal">
+                    <div class="tl-date">2023 — Sekarang</div>
+                    <div class="tl-role">Telkom University Purwokerto</div>
+                    <div class="tl-org">S1 Teknik Informatika</div>
+                    <div class="tl-desc">Jurusan S1 Teknik Informatika, Mahasiswa aktif Semester 6. Mempelajari rekayasa
+                        perangkat lunak, perancangan basis data, pengujian sistem
+                        (software testing), dan integrasi API untuk pengembangan aplikasi. Aktif dalam berbagai proyek
+                        pengembangan sistem.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="container-xl">
+            <div class="reveal">
+                <div class="sec-label">Portofolio dan Proyek</div>
+                <h2 class="sec-title">Karya <em>Pengembangan</em> Saya</h2>
+                <p style="color:var(--muted);margin-top:16px;max-width:520px;font-size:.95rem;line-height:1.75;">
+                    Kumpulan proyek yang telah saya kerjakan, mulai dari sistem informasi kehilangan barang, aplikasi
+                    manajemen, hingga model machine learning.
+                </p>
+            </div>
+
+            <div class="portfolio-filters reveal" style="transition-delay:.1s">
+                <button class="pf-btn active" data-filter="all">Semua</button>
+                <button class="pf-btn" data-filter="web">Web & API</button>
+                <button class="pf-btn" data-filter="data">Data Science</button>
+            </div>
+
+            <div class="portfolio-grid">
+
+                <div class="proj-card featured reveal" data-category="web" data-index="0" style="transition-delay:.05s">
+                    <div class="proj-img-wrap">
+                        <img src="assets/LostAndFound.png" alt="Lost & Found TUP Preview" loading="lazy"
+                            onerror="this.style.display='none'" />
+                        <div class="proj-overlay">
+                            <div class="proj-overlay-tags">
+                                <span class="proj-overlay-tag">Web App</span>
+                                <span class="proj-overlay-tag">Laravel</span>
+                                <span class="proj-overlay-tag">RAD Method</span>
+                            </div>
+                            <div class="proj-overlay-cta"><i class="bi bi-eye"></i> Lihat Detail</div>
+                        </div>
+                    </div>
+                    <div class="proj-body">
+                        <div class="proj-platform"><i class="bi bi-globe2"></i> Web Application</div>
+                        <div class="proj-name">Sistem Informasi Lost & Found TUP</div>
+                        <div class="proj-desc">Mengembangkan sistem informasi terintegrasi untuk pengelolaan dan
+                            pelaporan barang hilang serta ditemukan di lingkungan kampus menggunakan metode Rapid
+                            Application Development (RAD). Bertanggung jawab sebagai Software Tester dengan menggunakan
+                            White Box dan Black Box. Mendapatkan Sertifikasi HKI.</div>
+                        <div class="proj-footer">
+                            <div class="proj-tools">
+                                <span class="proj-tool">Laravel</span>
+                                <span class="proj-tool">RAD</span>
+                                <span class="proj-tool">MySQL</span>
+                            </div>
+                            <div>
+                                <a href="https://github.com/Hamid165/Lost-Found" target="_blank" rel="noopener"
+                                    class="proj-arrow github-link" title="Lihat Source Code"
+                                    onclick="event.stopPropagation()"><i class="bi bi-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="proj-card reveal" data-category="web" data-index="1" style="transition-delay:.1s">
+                    <div class="proj-img-wrap">
+                        <img src="assets/CareHub.jpeg" alt="Carehub API Preview" loading="lazy"
+                            onerror="this.style.display='none'" />
+                        <div class="proj-overlay">
+                            <div class="proj-overlay-tags">
+                                <span class="proj-overlay-tag">Backend API</span>
+                                <span class="proj-overlay-tag">Laravel Sanctum</span>
+                            </div>
+                            <div class="proj-overlay-cta"><i class="bi bi-eye"></i> Lihat Detail</div>
+                        </div>
+                    </div>
+                    <div class="proj-body">
+                        <div class="proj-platform"><i class="bi bi-server"></i> API Development</div>
+                        <div class="proj-name">Carehub</div>
+                        <div class="proj-desc">Merancang dan mengimplementasikan aplikasi manajemen panti asuhan
+                            terpadu. Bertanggung jawab sebagai Back-End Development menggunakan Laravel serta
+                            mengimplementasikan fitur Role-Based Access Control (RBAC) untuk manajemen hak akses
+                            multi-user.</div>
+                        <div class="proj-footer">
+                            <div class="proj-tools">
+                                <span class="proj-tool">PHP</span>
+                                <span class="proj-tool">Laravel Sanctum</span>
+                                <span class="proj-tool">MySQL</span>
+                            </div>
+                            <div>
+                                <a href="https://github.com/Hamid165/CareHub" target="_blank" rel="noopener"
+                                    class="proj-arrow github-link" title="Lihat Source Code"
+                                    onclick="event.stopPropagation()"><i class="bi bi-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="proj-card reveal" data-category="data" data-index="2" style="transition-delay:.15s">
+                    <div class="proj-img-wrap">
+                        <img src="assets/healingapak.png" alt="Sentiment Analysis Preview" loading="lazy"
+                            onerror="this.style.display='none'" />
+                        <div class="proj-overlay">
+                            <div class="proj-overlay-tags">
+                                <span class="proj-overlay-tag">Python</span>
+                                <span class="proj-overlay-tag">Machine Learning</span>
+                                <span class="proj-overlay-tag">SVM</span>
+                            </div>
+                            <div class="proj-overlay-cta"><i class="bi bi-eye"></i> Lihat Detail</div>
+                        </div>
+                    </div>
+                    <div class="proj-body">
+                        <div class="proj-platform"><i class="bi bi-bar-chart-fill"></i> Data Analysis</div>
+                        <div class="proj-name">Analisis Sentimen Rita SuperMall</div>
+                        <div class="proj-desc">Proyek analisis data sentimen dari 1.000 ulasan pengunjung di Google Maps
+                            menggunakan model Machine Learning. Memanfaatkan algoritma Support Vector Machine (SVM) dan
+                            proses ekstraksi teks (TF-IDF/Word2Vec) menggunakan bahasa Python.</div>
+                        <div class="proj-footer">
+                            <div class="proj-tools">
+                                <span class="proj-tool">Python</span>
+                                <span class="proj-tool">SVM</span>
+                                <span class="proj-tool">Word2Vec</span>
+                            </div>
+                            <div class="proj-arrow"><i class="bi bi-arrow-up-right"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div id="proj-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-el">
+        <div class="modal-wrap">
+            <button class="modal-close" id="modal-close-btn" aria-label="Tutup"><i class="bi bi-x-lg"></i></button>
+            <div class="modal-box">
+                <div id="modal-media"></div>
+                <div class="modal-body">
+                    <div class="modal-platform" id="modal-platform"></div>
+                    <div class="modal-title" id="modal-title-el"></div>
+                    <div class="modal-desc" id="modal-desc"></div>
+                    <div class="modal-tools" id="modal-tools"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="github-section">
+        <div class="container-xl">
+            <div class="reveal">
+                <div class="sec-label">Open Source</div>
+                <h2 class="sec-title">Profil <em>GitHub</em></h2>
+            </div>
+            <div id="github-content" style="margin-top:48px;">
+                <div class="github-top">
+                    <div class="skeleton gh-sk-avatar"></div>
+                    <div style="display:flex;flex-direction:column;gap:12px;">
+                        <div class="skeleton" style="width:200px;height:28px;"></div>
+                        <div class="skeleton" style="width:300px;height:16px;"></div>
+                        <div style="display:flex;gap:24px;margin-top:8px;">
+                            <div class="skeleton" style="width:60px;height:40px;"></div>
+                            <div class="skeleton" style="width:60px;height:40px;"></div>
+                            <div class="skeleton" style="width:60px;height:40px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="repo-grid">
+                    <div class="skeleton repo-sk"></div>
+                    <div class="skeleton repo-sk"></div>
+                    <div class="skeleton repo-sk"></div>
+                </div>
+            </div>
+            <div id="github-err" style="display:none;" class="api-error"><i class="bi bi-exclamation-circle"></i> Tidak
+                dapat memuat data GitHub saat ini. Coba refresh halaman.</div>
+            <span class="api-badge"><i class="bi bi-plug-fill"></i> Live dari GitHub REST API · api.github.com</span>
+        </div>
+    </section>
+
+    <section id="quote-section">
+        <div class="container-xl">
+            <div class="quote-inner reveal">
+                <div class="sec-label" style="justify-content:center;">Quote of the Day</div>
+                <div id="q-loading">
+                    <div class="skeleton q-sk"></div>
+                    <div class="skeleton q-sk2"></div>
+                    <div class="skeleton q-sk3"></div>
+                </div>
+                <blockquote id="q-display" style="display:none;">
+                    <p id="quote-text"></p>
+                    <footer id="quote-author" style="margin-top:24px;"></footer>
+                </blockquote>
+                <button id="quote-refresh"><i class="bi bi-arrow-clockwise"></i> Quote Baru</button>
+                <br>
+                <span class="api-badge"><i class="bi bi-plug-fill"></i> Live dari DummyJSON Quotes API</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="marquee-section" aria-hidden="true">
+        <div class="marquee-track">
+            <span class="marquee-item">Back-End Development <span class="sep">✦</span></span>
+            <span class="marquee-item">UI/UX Design <span class="sep">✦</span></span>
+            <span class="marquee-item">Laravel Framework <span class="sep">✦</span></span>
+            <span class="marquee-item">Machine Learning <span class="sep">✦</span></span>
+            <span class="marquee-item">Python & SVM <span class="sep">✦</span></span>
+            <span class="marquee-item">Software Testing <span class="sep">✦</span></span>
+            <span class="marquee-item">API Development <span class="sep">✦</span></span>
+            <span class="marquee-item">Back-End Development <span class="sep">✦</span></span>
+            <span class="marquee-item">UI/UX Design <span class="sep">✦</span></span>
+            <span class="marquee-item">Laravel Framework <span class="sep">✦</span></span>
+            <span class="marquee-item">Machine Learning <span class="sep">✦</span></span>
+            <span class="marquee-item">Python & SVM <span class="sep">✦</span></span>
+            <span class="marquee-item">Software Testing <span class="sep">✦</span></span>
+            <span class="marquee-item">API Development <span class="sep">✦</span></span>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container-xl">
+            <div class="reveal" style="text-align:center;margin-bottom:64px;">
+                <div class="sec-label" style="justify-content:center;">Kontak</div>
+                <h2 class="sec-title">Mari <em>Terhubung</em></h2>
+                <p
+                    style="color:var(--muted);margin-top:16px;max-width:480px;margin-left:auto;margin-right:auto;font-size:.95rem;">
+                    Terbuka untuk diskusi mengenai pengembangan backend, analisis data, maupun perancangan sistem
+                    informasi.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info reveal-left">
+                    <div class="contact-info-item">
+                        <div class="ci-icon"><i class="bi bi-telephone-fill"></i></div>
+                        <div>
+                            <div class="ci-label">Telepon / WhatsApp</div>
+                            <div class="ci-value"><a href="https://wa.me/6282135662201" target="_blank"
+                                    rel="noopener">082135662201</a></div>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="ci-icon"><i class="bi bi-envelope-fill"></i></div>
+                        <div>
+                            <div class="ci-label">Email</div>
+                            <div class="ci-value"><a
+                                    href="mailto:2311102138@ittelkom-pwt.ac.id">2311102138@ittelkom-pwt.ac.id</a></div>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="ci-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                        <div>
+                            <div class="ci-label">Lokasi</div>
+                            <div class="ci-value"><a href="https://maps.app.goo.gl/FXdJxGqGHfj6MGqe8?g_st=ac"
+                                    target="_blank" rel="noopener">Purwokerto, Jawa Tengah</a></div>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="ci-icon"><i class="bi bi-mortarboard-fill"></i></div>
+                        <div>
+                            <div class="ci-label">Institusi</div>
+                            <div class="ci-value"><a href="https://maps.app.goo.gl/WqM1vGP9bvpzPu2s6?g_st=ac"
+                                    target="_blank" rel="noopener">Telkom University Purwokerto</a></div>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="ci-icon"><i class="bi bi-linkedin"></i></div>
+                        <div>
+                            <div class="ci-label">LinkedIn</div>
+                            <div class="ci-value"><a
+                                    href="https://www.linkedin.com/in/rico-ade-pratama-251a64325?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                                    target="_blank" rel="noopener">Rico Ade Pratama</a></div>
+                        </div>
+                    </div>
+                    <div><a href="https://wa.me/6282135662201" target="_blank" rel="noopener" class="btn-wa"><i
+                                class="bi bi-whatsapp"></i> Chat via WhatsApp</a></div>
+                </div>
+                <div class="reveal-right">
+                    <form class="contact-form" id="contact-form" novalidate>
+                        <div class="form-row">
+                            <div class="form-group"><label for="cf-name">Nama Lengkap</label><input type="text"
+                                    id="cf-name" placeholder="Nama Anda" required /></div>
+                            <div class="form-group"><label for="cf-email">Email</label><input type="email" id="cf-email"
+                                    placeholder="email@contoh.com" required /></div>
+                        </div>
+                        <div class="form-group"><label for="cf-subj">Subjek</label><input type="text" id="cf-subj"
+                                placeholder="Apa yang ingin dibicarakan?" /></div>
+                        <div class="form-group"><label for="cf-msg">Pesan</label><textarea id="cf-msg"
+                                placeholder="Tuliskan pesan Anda..." required></textarea></div>
+                        <button type="submit" class="btn-primary-gold" style="align-self:flex-start;border:none;"><i
+                                class="bi bi-send-fill"></i> Kirim Pesan</button>
+                        <div id="form-success"><i class="bi bi-check-circle-fill"></i> Pesan terkirim! Saya akan
+                            membalas secepatnya.</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <img src="assets/LogoR.png" alt="Logo R" class="logo-r logo-theme" data-dark="assets/LogoR.png"
+                    data-light="assets/LogoRW.png">
+                ico Ade Pratama
+            </div>
+            <div class="footer-copy">© 2026 Rico Ade Pratama · Back-End & UI/UX</div>
+            <div class="footer-links">
+                <a href="mailto:2311102138@ittelkom-pwt.ac.id" title="Email"><i class="bi bi-envelope-fill"></i></a>
+                <a href="https://wa.me/6282135662201" target="_blank" rel="noopener" title="WhatsApp"><i
+                        class="bi bi-whatsapp"></i></a>
+                <a href="https://www.linkedin.com/in/rico-ade-pratama-251a64325?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                    target="_blank" rel="noopener" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                <a href="https://github.com/RICOADEPRATAMA" target="_blank" rel="noopener" title="GitHub"><i
+                        class="bi bi-github"></i></a>
+                <a href="https://www.instagram.com/kinkricul123?igsh=MXBobW8xdXplZjkwag==" target="_blank"
+                    rel="noopener" title="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="https://youtube.com/@rico_ade_pratama?si=d-ZHKFxead03Co4-" target="_blank" rel="noopener"
+                    title="YouTube"><i class="bi bi-youtube"></i></a>
+                <a href="https://www.tiktok.com/@ricoade?_r=1&_t=ZS-94nvL9u9qpJ" target="_blank" rel="noopener"
+                    title="TikTok"><i class="bi bi-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+    <button class="back-to-top" id="backToTop" aria-label="Ke atas"><i class="bi bi-arrow-up"></i></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        'use strict';
+
+        /* ── PRELOADER ────────────────────────────── */
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const p = document.getElementById('preloader');
+                p.classList.add('done');
+                setTimeout(() => p.remove(), 800);
+                initSkillBars();
+            }, 1600);
+        });
+
+        /* ── CURSOR ───────────────────────────────── */
+        (() => {
+            const d = document.getElementById('cursor-dot'), r = document.getElementById('cursor-ring');
+            let mx = 0, my = 0, rx = 0, ry = 0;
+            document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+            (function loop() {
+                rx += (mx - rx) * .15; ry += (my - ry) * .15;
+                d.style.left = mx + 'px'; d.style.top = my + 'px';
+                r.style.left = rx + 'px'; r.style.top = ry + 'px';
+                requestAnimationFrame(loop);
+            })();
+            document.querySelectorAll('a,button,.skill-card,.edu-card,.tl-item,.repo-card,.pf-btn,.github-link').forEach(el => {
+                el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+                el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+            });
+        })();
+
+        /* ── NAVBAR & BACK TO TOP ─────────────────── */
+        const nav = document.getElementById('navbar'), btt = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', scrollY > 30);
+            btt.classList.toggle('show', scrollY > 400);
+        }, { passive: true });
+        btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        /* ── MOBILE MENU ──────────────────────────── */
+        const ham = document.getElementById('hamburger'), mm = document.getElementById('mobile-menu');
+        ham.addEventListener('click', () => mm.classList.toggle('open'));
+        function closeMobileMenu() { mm.classList.remove('open'); }
+
+        /* ── THEME & LOGO UPDATE ──────────────────── */
+        function updateLogos(theme) {
+            document.querySelectorAll('.logo-theme').forEach(img => {
+                img.src = theme === 'light' ? img.getAttribute('data-light') : img.getAttribute('data-dark');
+            });
+        }
+
+        (() => {
+            const root = document.documentElement, icon = document.getElementById('theme-icon');
+            const saved = localStorage.getItem('theme-rico') || 'dark';
+            root.setAttribute('data-theme', saved);
+            icon.className = saved === 'dark' ? 'bi bi-moon-stars-fill' : 'bi bi-sun-fill';
+            updateLogos(saved);
+
+            document.getElementById('theme-toggle').addEventListener('click', () => {
+                const n = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                root.setAttribute('data-theme', n);
+                icon.className = n === 'dark' ? 'bi bi-moon-stars-fill' : 'bi bi-sun-fill';
+                localStorage.setItem('theme-rico', n);
+                updateLogos(n);
+            });
+        })();
+
+        /* ── SCROLL REVEAL ────────────────────────── */
+        const revealObs = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    const d = parseFloat(e.target.style.transitionDelay) || 0;
+                    setTimeout(() => e.target.classList.add('visible'), d * 1000);
+                    revealObs.unobserve(e.target);
+                }
+            });
+        }, { threshold: .1 });
+        document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => revealObs.observe(el));
+
+        /* ── SKILL BARS ───────────────────────────── */
+        function initSkillBars() {
+            const o = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) { setTimeout(() => { e.target.style.width = e.target.dataset.width; }, 300); o.unobserve(e.target); }
+                });
+            }, { threshold: .3 });
+            document.querySelectorAll('.skill-bar').forEach(b => o.observe(b));
+        }
+
+        /* ── CONTACT FORM ─────────────────────────── */
+        document.getElementById('contact-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]'), suc = document.getElementById('form-success');
+            if (!document.getElementById('cf-name').value.trim() || !document.getElementById('cf-email').value.trim() || !document.getElementById('cf-msg').value.trim()) { alert('Mohon isi nama, email, dan pesan.'); return; }
+            btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Mengirim...'; btn.style.opacity = '.7';
+            setTimeout(() => { btn.innerHTML = '<i class="bi bi-send-fill"></i> Kirim Pesan'; btn.style.opacity = '1'; suc.style.display = 'block'; this.reset(); setTimeout(() => { suc.style.display = 'none'; }, 5000); }, 1800);
+        });
+
+        /* ── IMAGE SLIDER ─────────────────────────── */
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('#profileSlider .slide-item');
+            let currentSlide = 0;
+
+            if (slides.length > 0) {
+                setInterval(() => {
+                    slides[currentSlide].classList.remove('active');
+                    currentSlide = (currentSlide + 1) % slides.length;
+                    slides[currentSlide].classList.add('active');
+                }, 3000);
+            }
+        });
+
+        /* ═══════════════════════════════════════════════════════════
+           API 1 — JAM (CLOCK) API
+        ═══════════════════════════════════════════════════════════ */
+        (function loadClock() {
+            const cwBody = document.getElementById('cw-body');
+
+            function updateDisplay(timeObj) {
+                let h = timeObj.getHours().toString().padStart(2, '0');
+                let m = timeObj.getMinutes().toString().padStart(2, '0');
+                let s = timeObj.getSeconds().toString().padStart(2, '0');
+                cwBody.innerHTML = `
+                    <div class="ww-temp" style="font-size:2rem;">
+                        ${h}:${m}<span style="font-size:1.2rem;opacity:0.6;margin-left:4px;">${s}</span>
+                    </div>
+                    <div class="ww-meta" style="margin-top:4px;">Waktu Indonesia Barat (WIB)</div>
+                `;
+            }
+
+            fetch('https://worldtimeapi.org/api/timezone/Asia/Jakarta')
+                .then(r => r.json())
+                .then(data => {
+                    let serverTime = new Date(data.datetime);
+                    setInterval(() => {
+                        serverTime.setSeconds(serverTime.getSeconds() + 1);
+                        updateDisplay(serverTime);
+                    }, 1000);
+                })
+                .catch(() => {
+                    // Fallback to local machine time if API fails
+                    setInterval(() => {
+                        updateDisplay(new Date());
+                    }, 1000);
+                });
+        })();
+
+        /* ═══════════════════════════════════════════════════════════
+           API 2 — CUACA · Open-Meteo
+        ═══════════════════════════════════════════════════════════ */
+        (function loadWeather() {
+            const WMO = {
+                0: 'Cerah Bersih', 1: 'Sebagian Cerah', 2: 'Berawan Sebagian', 3: 'Mendung',
+                45: 'Kabut', 48: 'Kabut Beku', 51: 'Gerimis Ringan', 53: 'Gerimis', 55: 'Gerimis Lebat',
+                61: 'Hujan Ringan', 63: 'Hujan Sedang', 65: 'Hujan Lebat',
+                71: 'Salju Ringan', 73: 'Salju Sedang', 75: 'Salju Lebat',
+                80: 'Hujan Lokal', 81: 'Hujan Lokal Lebat', 82: 'Hujan Sangat Lebat',
+                95: 'Badai Petir', 96: 'Badai Petir + Hujan Es', 99: 'Badai Petir Parah'
+            };
+            const WMO_ICON = {
+                0: '☀️', 1: '🌤', 2: '⛅', 3: '☁️', 45: '🌫', 48: '🌫',
+                51: '🌦', 53: '🌧', 55: '🌧', 61: '🌦', 63: '🌧', 65: '🌧',
+                80: '🌧', 81: '🌧', 82: '⛈', 95: '⛈', 96: '⛈', 99: '⛈'
+            };
+            const url = 'https://api.open-meteo.com/v1/forecast'
+                + '?latitude=-7.4239&longitude=109.2397'
+                + '&current=temperature_2m,relative_humidity_2m,weathercode,windspeed_10m'
+                + '&timezone=Asia%2FJakarta';
+
+            fetch(url)
+                .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+                .then(data => {
+                    const c = data.current, code = c.weathercode;
+                    const desc = WMO[code] || 'Tidak diketahui';
+                    const icon = WMO_ICON[code] || '🌡';
+                    document.getElementById('ww-body').innerHTML =
+                        `<div class="ww-icon">${icon}</div>` +
+                        `<div class="ww-temp">${Math.round(c.temperature_2m)}°C</div>` +
+                        `<div class="ww-meta">${desc}<br>💧 ${c.relative_humidity_2m}%  💨 ${c.windspeed_10m} km/h</div>`;
+                })
+                .catch(() => {
+                    document.getElementById('ww-body').innerHTML = '<span class="api-error">Data cuaca tidak tersedia.</span>';
+                });
+        })();
+
+        /* ═══════════════════════════════════════════════════════════
+           API 3 — GITHUB REST API
+        ═══════════════════════════════════════════════════════════ */
+        (function loadGitHub() {
+            const USER = 'RICOADEPRATAMA';
+            const LANG_COLORS = {
+                JavaScript: '#f1e05a', HTML: '#e34c26', CSS: '#563d7c',
+                PHP: '#4F5D95', Python: '#3572A5', TypeScript: '#2b7489',
+                Vue: '#41b883', 'Jupyter Notebook': '#DA5B0B', Java: '#b07219',
+                'C++': '#f34b7d', Go: '#00ADD8', Rust: '#dea584'
+            };
+            const cont = document.getElementById('github-content');
+            const err = document.getElementById('github-err');
+
+            Promise.all([
+                fetch(`https://api.github.com/users/${USER}`),
+                fetch(`https://api.github.com/users/${USER}/repos?sort=updated&per_page=6`)
+            ])
+                .then(async ([uR, rR]) => {
+                    if (!uR.ok) throw new Error('GH user not found');
+                    const user = await uR.json();
+                    const repos = rR.ok ? await rR.json() : [];
+                    const reposHTML = repos.length
+                        ? repos.map(repo => {
+                            const lc = LANG_COLORS[repo.language] || 'var(--accent-purple)';
+                            return `
+          <a href="${repo.html_url}" target="_blank" rel="noopener" class="repo-card">
+            <div class="repo-name"><i class="bi bi-folder2-open" style="margin-right:6px; color: var(--accent-blue);"></i>${repo.name}</div>
+            <div class="repo-desc">${repo.description || 'Tidak ada deskripsi.'}</div>
+            <div class="repo-footer">
+              ${repo.language ? `<div class="repo-lang"><span class="lang-dot" style="background:${lc};"></span>${repo.language}</div>` : ''}
+              <div class="repo-stars"><i class="bi bi-star"></i>${repo.stargazers_count}</div>
+              <div class="repo-stars"><i class="bi bi-diagram-2"></i>${repo.forks_count}</div>
+            </div>
+          </a>`;
+                        }).join('')
+                        : '<p class="api-error" style="grid-column:1/-1">Belum ada repository publik.</p>';
+
+                    cont.innerHTML = `
+      <div class="github-top">
+        <img src="${user.avatar_url}" alt="${user.login}" class="github-avatar" loading="lazy"/>
+        <div>
+          <div class="github-name">${user.name || user.login}</div>
+          <div class="github-bio">${user.bio || 'Back-End Developer & UI/UX Enthusiast'}</div>
+          <div class="github-stats">
+            <div class="gh-stat"><div class="gh-num">${user.public_repos}</div><div class="gh-lbl">Repos</div></div>
+            <div class="gh-stat"><div class="gh-num">${user.followers}</div><div class="gh-lbl">Followers</div></div>
+            <div class="gh-stat"><div class="gh-num">${user.following}</div><div class="gh-lbl">Following</div></div>
+          </div>
+          <a href="${user.html_url}" target="_blank" rel="noopener" class="github-link">
+            <i class="bi bi-github"></i>${user.html_url.replace('https://', '').replace('http://', '')}
+          </a>
+        </div>
+      </div>
+      <div class="repo-grid">${reposHTML}</div>`;
+                })
+                .catch(() => {
+                    cont.innerHTML = '';
+                    err.style.display = 'block';
+                });
+        })();
+
+        /* ═══════════════════════════════════════════════════════════
+           API 4 — QUOTE MOTIVASI
+        ═══════════════════════════════════════════════════════════ */
+        (function initQuote() {
+            const loadEl = document.getElementById('q-loading');
+            const dispEl = document.getElementById('q-display');
+            const textEl = document.getElementById('quote-text');
+            const authEl = document.getElementById('quote-author');
+            const btnEl = document.getElementById('quote-refresh');
+
+            function showQuote(q, a) {
+                textEl.textContent = '\u201C' + q + '\u201D';
+                authEl.textContent = '\u2014 ' + a;
+                loadEl.style.display = 'none';
+                dispEl.style.display = 'block';
+                btnEl.classList.remove('spinning');
+            }
+
+            function tryFallback() {
+                fetch('https://api.quotable.io/random')
+                    .then(r => r.json())
+                    .then(d => showQuote(d.content, d.author))
+                    .catch(() => showQuote('Kode yang baik adalah dokumentasi terbaik.', 'Steve McConnell'));
+            }
+
+            function fetchQuote() {
+                btnEl.classList.add('spinning');
+                loadEl.style.display = 'block';
+                dispEl.style.display = 'none';
+                const id = Math.floor(Math.random() * 100) + 1;
+                fetch(`https://dummyjson.com/quotes/${id}`)
+                    .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+                    .then(d => showQuote(d.quote, d.author))
+                    .catch(tryFallback);
+            }
+
+            fetchQuote();
+            btnEl.addEventListener('click', fetchQuote);
+        })();
+
+        /* ═══════════════════════════════════════════════════════════
+           PORTFOLIO — Filter & Modal
+        ═══════════════════════════════════════════════════════════ */
+        (function initPortfolio() {
+            const PROJECTS = [
+                {
+                    index: 0, name: 'Sistem Informasi Lost & Found TUP',
+                    platform: '<i class="bi bi-globe2"></i> Web Application',
+                    category: 'web', src: 'assets/LostAndFound.png',
+                    repo: 'https://github.com/Hamid165/Lost-Found',
+                    desc: 'Mengembangkan sistem informasi terintegrasi untuk pengelolaan dan pelaporan barang hilang serta ditemukan di lingkungan kampus menggunakan metode Rapid Application Development (RAD). Bertanggung jawab sebagai Software Tester dengan menggunakan White Box dan Black Box. Mendapatkan Sertifikasi HKI.',
+                    tools: ['Laravel', 'Web UI', 'MySQL', 'RAD Method']
+                },
+                {
+                    index: 1, name: 'Carehub',
+                    platform: '<i class="bi bi-server"></i> API Development',
+                    category: 'web', src: 'assets/CareHub.jpeg',
+                    repo: 'https://github.com/Hamid165/CareHub',
+                    desc: 'Merancang dan mengimplementasikan aplikasi manajemen panti asuhan terpadu. Bertanggung jawab sebagai Back-End Development menggunakan Laravel serta mengimplementasikan fitur Role-Based Access Control (RBAC) untuk manajemen hak akses multi-user.',
+                    tools: ['Laravel', 'PHP', 'API Sanctum', 'MySQL']
+                },
+                {
+                    index: 2, name: 'Analisis Sentimen Rita SuperMall',
+                    platform: '<i class="bi bi-bar-chart-fill"></i> Data Analysis',
+                    category: 'data', src: 'assets/healingapak.png',
+                    repo: null,
+                    desc: 'Proyek analisis data sentimen dari 1.000 ulasan pengunjung di Google Maps menggunakan model Machine Learning. Memanfaatkan algoritma Support Vector Machine (SVM) dan proses ekstraksi teks (TF-IDF/Word2Vec) menggunakan bahasa Python.',
+                    tools: ['Python', 'SVM', 'Word2Vec', 'Machine Learning']
+                }
+            ];
+
+            /* filter */
+            document.querySelectorAll('.pf-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.pf-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const f = this.dataset.filter;
+                    document.querySelectorAll('.proj-card').forEach(card => {
+                        const show = f === 'all' || card.dataset.category === f;
+                        card.style.opacity = show ? '1' : '0.25';
+                        card.style.pointerEvents = show ? 'auto' : 'none';
+                        card.style.transform = show ? '' : 'scale(0.97)';
+                    });
+                });
+            });
+
+            /* modal elements */
+            const modal = document.getElementById('proj-modal');
+            const mMedia = document.getElementById('modal-media');
+            const mPlat = document.getElementById('modal-platform');
+            const mTitle = document.getElementById('modal-title-el');
+            const mDesc = document.getElementById('modal-desc');
+            const mTools = document.getElementById('modal-tools');
+
+            document.querySelectorAll('.proj-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const p = PROJECTS[parseInt(card.dataset.index)];
+                    mMedia.innerHTML = `<div class="modal-img-fallback"><div class="skeleton" style="width:100%;aspect-ratio:16/9;border-radius:8px 8px 0 0;"></div></div>`;
+                    const img = new Image();
+                    img.onload = () => { mMedia.innerHTML = `<img src="${p.src}" alt="${p.name}" class="modal-img"/>`; };
+                    img.onerror = () => {
+                        const ic = p.category === 'data' ? 'bi-bar-chart-fill' : 'bi-globe2';
+                        mMedia.innerHTML = `<div class="modal-img-fallback"><i class="bi ${ic}" style="color: var(--accent-blue);"></i><span>${p.name} Preview</span></div>`;
+                    };
+                    img.src = p.src;
+                    mPlat.innerHTML = p.platform;
+                    mTitle.textContent = p.name;
+                    mDesc.textContent = p.desc;
+
+                    let toolsHtml = p.tools.map(t => `<span class="modal-tool">${t}</span>`).join('');
+                    if (p.repo) {
+                        toolsHtml += `<a href="${p.repo}" target="_blank" rel="noopener" class="modal-tool" style="background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; text-decoration: none; font-weight: 600;"><i class="bi bi-github"></i> Source Code</a>`;
+                    }
+                    mTools.innerHTML = toolsHtml;
+
+                    modal.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+            document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+            modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+        })();
+    </script>
+</body>
+
+</html>
